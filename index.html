@@ -3,1221 +3,149 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BurgerHouse – El Sabor que Conquista</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --red:    #C8102E;
-      --yellow: #F5A800;
-      --dark:   #1A0A00;
-      --cream:  #FFF5E0;
-      --gray:   #2C1A0E;
-      --white:  #FFFFFF;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: var(--cream);
-      color: var(--dark);
-      overflow-x: hidden;
-    }
-
-    /* ──────────── HEADER ──────────── */
-    header {
-      background: var(--red);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 40px;
-      height: 72px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(0,0,0,.35);
-    }
-
-    .logo-area {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .logo-circle {
-      width: 52px; height: 52px;
-      background: var(--yellow);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Bangers', cursive;
-      font-size: 22px;
-      color: var(--red);
-      letter-spacing: 1px;
-      box-shadow: 0 0 0 3px var(--white);
-    }
-
-    .logo-text {
-      font-family: 'Bangers', cursive;
-      font-size: 32px;
-      color: var(--yellow);
-      letter-spacing: 2px;
-      text-shadow: 2px 2px 0 var(--dark);
-    }
-
-    header .tagline {
-      font-size: 13px;
-      color: rgba(255,255,255,.75);
-      font-weight: 600;
-      letter-spacing: .5px;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 12px;
-    }
-
-    .header-btn {
-      background: var(--yellow);
-      color: var(--dark);
-      border: none;
-      border-radius: 999px;
-      padding: 8px 20px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 14px;
-      cursor: pointer;
-      transition: transform .15s, box-shadow .15s;
-    }
-
-    .header-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(0,0,0,.3);
-    }
-
-    /* ──────────── NAVIGATION TABS ──────────── */
-    nav {
-      background: var(--yellow);
-      display: flex;
-      justify-content: center;
-      gap: 0;
-      border-bottom: 4px solid var(--red);
-    }
-
-    .nav-tab {
-      font-family: 'Bangers', cursive;
-      font-size: 18px;
-      letter-spacing: 1.5px;
-      color: var(--dark);
-      padding: 14px 30px;
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      position: relative;
-      transition: color .2s, background .2s;
-    }
-
-    .nav-tab::after {
-      content: '';
-      position: absolute;
-      bottom: -4px; left: 0; right: 0;
-      height: 4px;
-      background: var(--red);
-      transform: scaleX(0);
-      transition: transform .2s;
-    }
-
-    .nav-tab:hover { background: rgba(255,255,255,.3); }
-    .nav-tab.active { background: var(--red); color: var(--white); }
-    .nav-tab.active::after { transform: scaleX(1); }
-
-    /* ──────────── HERO BANNER ──────────── */
-    .hero {
-      background: linear-gradient(135deg, var(--red) 0%, #8B0000 100%);
-      padding: 60px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 40px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero::before {
-      content: '🍔';
-      position: absolute;
-      font-size: 400px;
-      opacity: .05;
-      right: -60px; top: -80px;
-      transform: rotate(-15deg);
-      line-height: 1;
-    }
-
-    .hero-text h1 {
-      font-family: 'Bangers', cursive;
-      font-size: clamp(42px, 6vw, 80px);
-      color: var(--yellow);
-      line-height: 1;
-      text-shadow: 3px 3px 0 var(--dark);
-      max-width: 500px;
-    }
-
-    .hero-text p {
-      color: rgba(255,255,255,.85);
-      margin-top: 14px;
-      font-size: 16px;
-      max-width: 420px;
-      line-height: 1.6;
-    }
-
-    .hero-cta {
-      margin-top: 24px;
-      display: flex; gap: 14px; flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--yellow);
-      color: var(--dark);
-      border: none;
-      border-radius: 999px;
-      padding: 14px 32px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 16px;
-      cursor: pointer;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(0,0,0,.35);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--white);
-      border: 2px solid var(--white);
-      border-radius: 999px;
-      padding: 14px 32px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 16px;
-      cursor: pointer;
-      transition: background .2s, color .2s;
-    }
-    .btn-outline:hover { background: var(--white); color: var(--red); }
-
-    .hero-badge {
-      flex-shrink: 0;
-      background: var(--yellow);
-      border-radius: 50%;
-      width: 180px; height: 180px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      box-shadow: 0 8px 30px rgba(0,0,0,.4);
-      text-align: center;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%,100% { transform: scale(1); }
-      50%      { transform: scale(1.04); }
-    }
-
-    .hero-badge span:first-child {
-      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--dark);
-    }
-    .hero-badge .price {
-      font-family: 'Bangers', cursive;
-      font-size: 52px;
-      color: var(--red);
-      line-height: 1;
-    }
-    .hero-badge span:last-child {
-      font-size: 12px; color: var(--gray);
-    }
-
-    /* ──────────── SECTIONS / PAGES ──────────── */
-    .page { display: none; }
-    .page.active { display: block; animation: fadeIn .35s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ──────────── MENU PAGE ──────────── */
-    .section-title {
-      text-align: center;
-      padding: 48px 20px 12px;
-    }
-    .section-title h2 {
-      font-family: 'Bangers', cursive;
-      font-size: 48px;
-      color: var(--red);
-      text-shadow: 2px 2px 0 var(--yellow);
-    }
-    .section-title p {
-      color: var(--gray);
-      margin-top: 6px;
-      font-size: 15px;
-    }
-
-    .category-filter {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 20px;
-    }
-
-    .filter-btn {
-      background: var(--white);
-      border: 2px solid var(--yellow);
-      border-radius: 999px;
-      padding: 8px 22px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all .2s;
-      color: var(--dark);
-    }
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--red);
-      border-color: var(--red);
-      color: var(--white);
-    }
-
-    .burgers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 28px;
-      padding: 10px 40px 60px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .burger-card {
-      background: var(--white);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,.1);
-      cursor: pointer;
-      transition: transform .2s, box-shadow .2s;
-      border: 2px solid transparent;
-    }
-    .burger-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 32px rgba(200,16,46,.2);
-      border-color: var(--yellow);
-    }
-
-    .burger-img {
-      width: 100%; height: 200px;
-      background: linear-gradient(135deg, #F5A800 0%, #C8102E 100%);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 90px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .burger-img .tag {
-      position: absolute;
-      top: 12px; right: 12px;
-      background: var(--red);
-      color: var(--white);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .burger-info {
-      padding: 18px;
-    }
-    .burger-info h3 {
-      font-family: 'Bangers', cursive;
-      font-size: 24px;
-      color: var(--dark);
-      letter-spacing: .5px;
-    }
-    .burger-info p {
-      font-size: 13px;
-      color: #666;
-      margin-top: 4px;
-      line-height: 1.5;
-    }
-    .burger-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 14px;
-    }
-    .burger-price {
-      font-family: 'Bangers', cursive;
-      font-size: 28px;
-      color: var(--red);
-    }
-    .add-btn {
-      background: var(--yellow);
-      border: none;
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-weight: 900;
-      font-size: 13px;
-      cursor: pointer;
-      transition: background .2s;
-    }
-    .add-btn:hover { background: var(--red); color: var(--white); }
-
-    /* ──────────── DETAIL PAGE ──────────── */
-    #detail-page {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 40px 24px 80px;
-    }
-
-    .back-btn {
-      background: none;
-      border: 2px solid var(--red);
-      color: var(--red);
-      border-radius: 999px;
-      padding: 8px 20px;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 14px;
-      margin-bottom: 32px;
-      transition: background .2s, color .2s;
-    }
-    .back-btn:hover { background: var(--red); color: var(--white); }
-
-    .detail-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .detail-img {
-      background: linear-gradient(135deg, #F5A800 0%, #C8102E 100%);
-      border-radius: 24px;
-      height: 340px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 140px;
-      box-shadow: 0 8px 32px rgba(0,0,0,.2);
-    }
-
-    .detail-info h2 {
-      font-family: 'Bangers', cursive;
-      font-size: 52px;
-      color: var(--dark);
-      line-height: 1;
-    }
-
-    .detail-tag {
-      display: inline-block;
-      background: var(--yellow);
-      color: var(--dark);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 999px;
-      margin: 10px 0 16px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .detail-info .desc {
-      font-size: 15px;
-      color: #555;
-      line-height: 1.7;
-    }
-
-    .ingredients-title {
-      font-family: 'Bangers', cursive;
-      font-size: 24px;
-      color: var(--red);
-      margin-top: 24px;
-      margin-bottom: 10px;
-    }
-
-    .ingredients-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ingredient-chip {
-      background: var(--cream);
-      border: 1.5px solid var(--yellow);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--dark);
-    }
-
-    .detail-price-row {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-top: 28px;
-    }
-
-    .detail-price {
-      font-family: 'Bangers', cursive;
-      font-size: 52px;
-      color: var(--red);
-    }
-
-    .order-btn {
-      background: var(--red);
-      color: var(--white);
-      border: none;
-      border-radius: 999px;
-      padding: 14px 32px;
-      font-family: 'Nunito', sans-serif;
-      font-weight: 900;
-      font-size: 16px;
-      cursor: pointer;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .order-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(200,16,46,.4);
-    }
-
-    .nutrition-box {
-      margin-top: 32px;
-      background: var(--white);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
-    }
-
-    .nutrition-box h4 {
-      font-family: 'Bangers', cursive;
-      font-size: 20px;
-      color: var(--dark);
-      margin-bottom: 12px;
-    }
-
-    .nutrition-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      text-align: center;
-    }
-
-    .nutrition-item span:first-child {
-      display: block;
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--red);
-    }
-    .nutrition-item span:last-child {
-      font-size: 11px;
-      color: #888;
-      text-transform: uppercase;
-    }
-
-    /* ──────────── PROMOS PAGE ──────────── */
-    .promos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 28px;
-      padding: 20px 40px 60px;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .promo-card {
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,.12);
-      cursor: pointer;
-      transition: transform .2s;
-    }
-    .promo-card:hover { transform: translateY(-5px); }
-
-    .promo-banner {
-      height: 160px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 70px;
-      position: relative;
-    }
-
-    .promo-banner .ribbon {
-      position: absolute;
-      top: 16px; left: -8px;
-      background: var(--red);
-      color: var(--white);
-      font-family: 'Bangers', cursive;
-      font-size: 16px;
-      padding: 4px 18px 4px 14px;
-      border-radius: 0 4px 4px 0;
-      box-shadow: 2px 2px 6px rgba(0,0,0,.2);
-    }
-    .promo-banner .ribbon::before {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -8px;
-      width: 0; height: 0;
-      border-top: 8px solid #8B0000;
-      border-left: 8px solid transparent;
-    }
-
-    .promo-body { background: var(--white); padding: 20px; }
-    .promo-body h3 {
-      font-family: 'Bangers', cursive;
-      font-size: 26px;
-      color: var(--dark);
-    }
-    .promo-body p { font-size: 13px; color: #666; margin-top: 6px; }
-    .promo-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-    }
-    .promo-price { font-family: 'Bangers', cursive; font-size: 30px; color: var(--red); }
-    .promo-old-price {
-      font-size: 14px;
-      text-decoration: line-through;
-      color: #aaa;
-      margin-left: 6px;
-    }
-
-    /* ──────────── UBICACIONES PAGE ──────────── */
-    .locations-wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 20px 24px 60px;
-    }
-
-    .location-card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
-      border-left: 6px solid var(--yellow);
-      transition: transform .2s;
-    }
-    .location-card:hover { transform: translateX(6px); }
-
-    .loc-icon {
-      width: 56px; height: 56px;
-      background: var(--red);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-    }
-
-    .loc-info h4 { font-family: 'Bangers', cursive; font-size: 22px; color: var(--dark); }
-    .loc-info p { font-size: 13px; color: #666; margin-top: 2px; }
-    .loc-status {
-      margin-top: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      display: inline-block;
-    }
-    .loc-status.open  { background: #d4f5e2; color: #1a7a3f; }
-    .loc-status.busy  { background: #fff3cd; color: #856404; }
-    .loc-status.closed { background: #fde8e8; color: var(--red); }
-
-    /* ──────────── NOSOTROS PAGE ──────────── */
-    .about-wrapper {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px 24px 60px;
-    }
-
-    .about-hero {
-      background: linear-gradient(135deg, var(--red), #8B0000);
-      border-radius: 24px;
-      padding: 48px;
-      text-align: center;
-      color: var(--white);
-      margin-bottom: 40px;
-    }
-    .about-hero h2 {
-      font-family: 'Bangers', cursive;
-      font-size: 52px;
-      color: var(--yellow);
-      text-shadow: 2px 2px 0 var(--dark);
-    }
-    .about-hero p {
-      margin-top: 12px;
-      font-size: 15px;
-      opacity: .85;
-      line-height: 1.7;
-    }
-
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 20px;
-    }
-
-    .value-card {
-      background: var(--white);
-      border-radius: 16px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 2px 12px rgba(0,0,0,.08);
-    }
-    .value-card .icon { font-size: 40px; margin-bottom: 10px; }
-    .value-card h4 { font-family: 'Bangers', cursive; font-size: 20px; color: var(--red); }
-    .value-card p { font-size: 13px; color: #666; margin-top: 4px; }
-
-    /* ──────────── FOOTER ──────────── */
-    footer {
-      background: var(--dark);
-      color: rgba(255,255,255,.65);
-      text-align: center;
-      padding: 28px;
-      font-size: 13px;
-    }
-    footer span { color: var(--yellow); font-weight: 700; }
-
-    /* ──────────── RESPONSIVE ──────────── */
-    @media (max-width: 720px) {
-      header { padding: 0 16px; }
-      .logo-text { font-size: 24px; }
-      header .tagline { display: none; }
-      .nav-tab { padding: 12px 14px; font-size: 15px; }
-      .hero { flex-direction: column; padding: 36px 20px; text-align: center; }
-      .hero-cta { justify-content: center; }
-      .hero-badge { width: 130px; height: 130px; }
-      .hero-badge .price { font-size: 38px; }
-      .burgers-grid { padding: 10px 16px 60px; }
-      .detail-content { grid-template-columns: 1fr; }
-      .nutrition-grid { grid-template-columns: repeat(2,1fr); }
-      .promos-grid { padding: 20px 16px 60px; }
-    }
-  </style>
+  <title>hhunger – El Sabor que Conquista</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<!-- ══════════ HEADER ══════════ -->
 <header>
   <div class="logo-area">
-    <div class="logo-circle">BH</div>
-    <div>
-      <div class="logo-text">BurgerHouse</div>
-      <div class="tagline">El Sabor que Conquista</div>
-    </div>
+    <svg class="logo-svg" viewBox="0 0 230 62" xmlns="http://www.w3.org/2000/svg">
+      <text x="4"  y="52" class="logo-h-small">h</text>
+      <text x="34" y="52" class="logo-hunger">hunger</text>
+      <g transform="translate(192,6) scale(0.88)">
+        <ellipse cx="18" cy="8"  rx="18" ry="8"  fill="#ee0014"/>
+        <ellipse cx="10" cy="5"  rx="2"  ry="1.2" fill="#f7f5f5" opacity=".7" transform="rotate(-20,10,5)"/>
+        <ellipse cx="18" cy="3"  rx="2"  ry="1.2" fill="#f7f5f5" opacity=".7"/>
+        <ellipse cx="26" cy="5"  rx="2"  ry="1.2" fill="#f7f5f5" opacity=".7" transform="rotate(20,26,5)"/>
+        <rect x="1" y="14" width="34" height="7" rx="3" fill="#090403"/>
+        <path d="M0 18 Q9 14 18 18 Q27 22 36 18" stroke="#ee0014" stroke-width="3" fill="none"/>
+        <ellipse cx="18" cy="26" rx="18" ry="6" fill="#ee0014"/>
+      </g>
+    </svg>
+    <span class="tagline">El Sabor que Conquista</span>
   </div>
   <div class="header-actions">
-    <button class="header-btn">🛒 Ordenar</button>
-    <button class="header-btn">📍 Ubicación</button>
+    <button class="header-btn" id="btn-order">&#x1F6D2; Ordenar</button>
+    <button class="header-btn" id="btn-location">&#x1F4CD; Ubicaci&oacute;n</button>
   </div>
 </header>
 
-<!-- ══════════ NAV TABS ══════════ -->
-<nav>
-  <button class="nav-tab active" data-page="home">🏠 Inicio</button>
-  <button class="nav-tab" data-page="menu">🍔 Menú</button>
-  <button class="nav-tab" data-page="promos">🔥 Promociones</button>
-  <button class="nav-tab" data-page="locations">📍 Ubicaciones</button>
-  <button class="nav-tab" data-page="about">ℹ️ Nosotros</button>
+<nav id="main-nav">
+  <button class="nav-tab active" data-page="home">&#x1F3E0; Inicio</button>
+  <button class="nav-tab" data-page="menu">&#x1F354; Men&uacute;</button>
+  <button class="nav-tab" data-page="promos">&#x1F525; Promociones</button>
+  <button class="nav-tab" data-page="locations">&#x1F4CD; Ubicaciones</button>
+  <button class="nav-tab" data-page="about">&#x2139;&#xFE0F; Nosotros</button>
 </nav>
 
-<!-- ══════════ PAGE: HOME ══════════ -->
+<!-- INICIO -->
 <div id="home-page" class="page active">
   <div class="hero">
     <div class="hero-text">
-      <h1>La Hamburguesa que Cambia Todo</h1>
-      <p>Ingredientes frescos, recetas únicas y sabores que jamás olvidarás. Bienvenido a BurgerHouse, donde cada bocado cuenta.</p>
+      <h1>La Hamburguesa<br>que Cambia Todo</h1>
+      <p>Ingredientes frescos, recetas únicas y sabores que jamás olvidarás. Bienvenido a hhunger.</p>
       <div class="hero-cta">
-        <button class="btn-primary" onclick="goToPage('menu')">Ver Menú Completo</button>
-        <button class="btn-outline" onclick="goToPage('promos')">Ver Promociones</button>
+        <button class="btn-primary" id="hero-menu-btn">Ver Menú Completo</button>
+        <button class="btn-outline" id="hero-promos-btn">Ver Promociones</button>
       </div>
     </div>
-    <div class="hero-badge">
-      <span>COMBO DEL DÍA</span>
+    <div class="hero-badge" id="hero-badge">
+      <span class="badge-label">COMBO DEL DÍA</span>
       <span class="price">$18k</span>
-      <span>Burger + papas + bebida</span>
+      <span class="badge-sub">Burger + papas + bebida</span>
     </div>
   </div>
-
-  <!-- Featured picks on home -->
-  <div class="section-title">
-    <h2>🌟 Más Pedidas</h2>
-    <p>Las favoritas de nuestros clientes esta semana</p>
-  </div>
-
-  <div class="burgers-grid">
-    <div class="burger-card" onclick="openDetail(0)">
-      <div class="burger-img">🍔<span class="tag">⭐ #1</span></div>
-      <div class="burger-info">
-        <h3>Classic BurgerHouse</h3>
-        <p>La original. La inigualable. Carne 100% res.</p>
-        <div class="burger-footer">
-          <span class="burger-price">$16.900</span>
-          <button class="add-btn">+ Añadir</button>
-        </div>
-      </div>
-    </div>
-    <div class="burger-card" onclick="openDetail(2)">
-      <div class="burger-img">🥓<span class="tag">🔥 Hot</span></div>
-      <div class="burger-info">
-        <h3>Bacon Inferno</h3>
-        <p>Crispy bacon + jalapeños + queso pepper jack.</p>
-        <div class="burger-footer">
-          <span class="burger-price">$21.900</span>
-          <button class="add-btn">+ Añadir</button>
-        </div>
-      </div>
-    </div>
-    <div class="burger-card" onclick="openDetail(4)">
-      <div class="burger-img">🌱<span class="tag">🌿 Veggie</span></div>
-      <div class="burger-info">
-        <h3>Green Garden</h3>
-        <p>Hamburguesa plant-based con aguacate fresco.</p>
-        <div class="burger-footer">
-          <span class="burger-price">$18.900</span>
-          <button class="add-btn">+ Añadir</button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="section-title"><h2>&#x1F31F; Más Pedidas</h2><p>Las favoritas de nuestros clientes</p></div>
+  <div class="burgers-grid" id="featured-grid"></div>
 </div>
 
-<!-- ══════════ PAGE: MENU ══════════ -->
+<!-- MENÚ -->
 <div id="menu-page" class="page">
-  <div class="section-title">
-    <h2>Nuestro Menú</h2>
-    <p>Todos los sabores que necesitas en un solo lugar</p>
+  <div class="section-title"><h2>Nuestro Menú</h2><p>Todos los sabores en un solo lugar</p></div>
+  <div class="category-filter" id="category-filter">
+    <button class="filter-btn active" data-cat="all">Todos</button>
+    <button class="filter-btn" data-cat="clasica">Clásicas</button>
+    <button class="filter-btn" data-cat="especial">Especiales</button>
+    <button class="filter-btn" data-cat="veggie">Veggie</button>
+    <button class="filter-btn" data-cat="pollo">Pollo</button>
   </div>
-
-  <div class="category-filter">
-    <button class="filter-btn active" onclick="filterBurgers('all', this)">Todos</button>
-    <button class="filter-btn" onclick="filterBurgers('clasica', this)">Clásicas</button>
-    <button class="filter-btn" onclick="filterBurgers('especial', this)">Especiales</button>
-    <button class="filter-btn" onclick="filterBurgers('veggie', this)">Veggie</button>
-    <button class="filter-btn" onclick="filterBurgers('pollo', this)">Pollo</button>
-  </div>
-
-  <div class="burgers-grid" id="menu-grid">
-    <!-- cards injected by JS -->
-  </div>
+  <div class="burgers-grid" id="menu-grid"></div>
 </div>
 
-<!-- ══════════ PAGE: BURGER DETAIL ══════════ -->
+<!-- DETALLE -->
 <div id="detail-page" class="page">
-  <button class="back-btn" onclick="goBack()">← Volver al Menú</button>
-  <div class="detail-content" id="detail-content">
-    <!-- injected by JS -->
+  <div id="detail-wrapper">
+    <button class="back-btn" id="back-btn">&#x2190; Volver</button>
+    <div class="detail-content" id="detail-content"></div>
   </div>
 </div>
 
-<!-- ══════════ PAGE: PROMOS ══════════ -->
+<!-- PROMOCIONES -->
 <div id="promos-page" class="page">
-  <div class="section-title">
-    <h2>🔥 Promociones</h2>
-    <p>Ofertas irresistibles que no puedes dejar pasar</p>
-  </div>
+  <div class="section-title"><h2>&#x1F525; Promociones</h2><p>Ofertas irresistibles</p></div>
   <div class="promos-grid">
     <div class="promo-card">
-      <div class="promo-banner" style="background:linear-gradient(135deg,#F5A800,#C8102E)">
-        🍔🍟🥤
-        <div class="ribbon">HOY</div>
-      </div>
-      <div class="promo-body">
-        <h3>Combo Clásico</h3>
-        <p>Classic BurgerHouse + papas medianas + bebida 355ml.</p>
-        <div class="promo-footer">
-          <div><span class="promo-price">$24.900</span><span class="promo-old-price">$30.700</span></div>
-          <button class="add-btn">Pedir</button>
-        </div>
+      <div class="promo-banner" style="background:linear-gradient(135deg,#ee0014,#090403)">&#x1F354;&#x1F35F;&#x1F964;<div class="ribbon">HOY</div></div>
+      <div class="promo-body"><h3>Combo Clásico</h3><p>Classic hhunger + papas medianas + bebida 355ml.</p>
+        <div class="promo-footer"><div><span class="promo-price">$24.900</span><span class="promo-old">$30.700</span></div><button class="add-btn promo-order-btn">Pedir</button></div>
       </div>
     </div>
-
     <div class="promo-card">
-      <div class="promo-banner" style="background:linear-gradient(135deg,#1A0A00,#C8102E)">
-        🍔🍔
-        <div class="ribbon">2x1</div>
-      </div>
-      <div class="promo-body">
-        <h3>Doble Placer</h3>
-        <p>2 BurgerHouse Doble por el precio de 1. Solo fines de semana.</p>
-        <div class="promo-footer">
-          <div><span class="promo-price">$26.900</span><span class="promo-old-price">$53.800</span></div>
-          <button class="add-btn">Pedir</button>
-        </div>
+      <div class="promo-banner" style="background:linear-gradient(135deg,#090403,#ee0014)">&#x1F354;&#x1F354;<div class="ribbon">2x1</div></div>
+      <div class="promo-body"><h3>Doble Placer</h3><p>2 hhunger Doble por el precio de 1. Solo fines de semana.</p>
+        <div class="promo-footer"><div><span class="promo-price">$26.900</span><span class="promo-old">$53.800</span></div><button class="add-btn promo-order-btn">Pedir</button></div>
       </div>
     </div>
-
     <div class="promo-card">
-      <div class="promo-banner" style="background:linear-gradient(135deg,#2C7A3A,#F5A800)">
-        🌱🥤🍟
-        <div class="ribbon">NUEVO</div>
-      </div>
-      <div class="promo-body">
-        <h3>Combo Green</h3>
-        <p>Green Garden + ensalada + jugo natural. Saludable y delicioso.</p>
-        <div class="promo-footer">
-          <div><span class="promo-price">$27.900</span><span class="promo-old-price">$33.700</span></div>
-          <button class="add-btn">Pedir</button>
-        </div>
+      <div class="promo-banner" style="background:linear-gradient(135deg,#2C7A3A,#090403)">&#x1F331;&#x1F964;&#x1F35F;<div class="ribbon">NUEVO</div></div>
+      <div class="promo-body"><h3>Combo Green</h3><p>Green Garden + ensalada + jugo natural.</p>
+        <div class="promo-footer"><div><span class="promo-price">$27.900</span><span class="promo-old">$33.700</span></div><button class="add-btn promo-order-btn">Pedir</button></div>
       </div>
     </div>
-
     <div class="promo-card">
-      <div class="promo-banner" style="background:linear-gradient(135deg,#8B0000,#F5A800)">
-        👨‍👩‍👧‍👦🍔🍟
-        <div class="ribbon">FAMILIA</div>
-      </div>
-      <div class="promo-body">
-        <h3>Combo Familiar</h3>
-        <p>4 burgers a elegir + 4 papas grandes + 4 bebidas.</p>
-        <div class="promo-footer">
-          <div><span class="promo-price">$89.900</span><span class="promo-old-price">$120.000</span></div>
-          <button class="add-btn">Pedir</button>
-        </div>
+      <div class="promo-banner" style="background:linear-gradient(135deg,#090403,#ee0014)">&#x1F46A;&#x1F354;&#x1F35F;<div class="ribbon">FAMILIA</div></div>
+      <div class="promo-body"><h3>Combo Familiar</h3><p>4 burgers + 4 papas grandes + 4 bebidas.</p>
+        <div class="promo-footer"><div><span class="promo-price">$89.900</span><span class="promo-old">$120.000</span></div><button class="add-btn promo-order-btn">Pedir</button></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══════════ PAGE: UBICACIONES ══════════ -->
+<!-- UBICACIONES -->
 <div id="locations-page" class="page">
-  <div class="section-title">
-    <h2>📍 Nuestras Ubicaciones</h2>
-    <p>Encuéntranos en tu ciudad</p>
-  </div>
+  <div class="section-title"><h2>&#x1F4CD; Nuestras Ubicaciones</h2><p>Encuéntranos en tu ciudad</p></div>
   <div class="locations-wrapper">
-    <div class="location-card">
-      <div class="loc-icon">🏙️</div>
-      <div class="loc-info">
-        <h4>BurgerHouse Centro</h4>
-        <p>Cra. 7 #12-34, Bogotá D.C. · Tel: (601) 555-1234</p>
-        <p>Lun–Dom: 10:00 AM – 11:00 PM</p>
-        <span class="loc-status open">● Abierto ahora</span>
-      </div>
-    </div>
-    <div class="location-card">
-      <div class="loc-icon">🛍️</div>
-      <div class="loc-info">
-        <h4>BurgerHouse Unicentro</h4>
-        <p>Cra. 15 #124-30, Bogotá D.C. · Tel: (601) 555-5678</p>
-        <p>Lun–Dom: 11:00 AM – 10:00 PM</p>
-        <span class="loc-status busy">● Alta demanda</span>
-      </div>
-    </div>
-    <div class="location-card">
-      <div class="loc-icon">✈️</div>
-      <div class="loc-info">
-        <h4>BurgerHouse Aeropuerto</h4>
-        <p>Terminal Puente Aéreo, Local 38, Bogotá</p>
-        <p>Todos los días: 5:00 AM – 11:00 PM</p>
-        <span class="loc-status open">● Abierto ahora</span>
-      </div>
-    </div>
-    <div class="location-card">
-      <div class="loc-icon">🌆</div>
-      <div class="loc-info">
-        <h4>BurgerHouse Medellín</h4>
-        <p>Cll. 33 #43-21, El Poblado, Medellín</p>
-        <p>Lun–Dom: 11:00 AM – 11:00 PM</p>
-        <span class="loc-status open">● Abierto ahora</span>
-      </div>
-    </div>
-    <div class="location-card">
-      <div class="loc-icon">🏖️</div>
-      <div class="loc-info">
-        <h4>BurgerHouse Cartagena</h4>
-        <p>Av. El Lago #38-12, Bocagrande, Cartagena</p>
-        <p>Lun–Dom: 12:00 PM – 12:00 AM</p>
-        <span class="loc-status closed">● Cerrado</span>
-      </div>
-    </div>
+    <div class="location-card"><div class="loc-icon">&#x1F3D9;&#xFE0F;</div><div class="loc-info"><h4>hhunger Centro</h4><p>Cra. 7 #12-34, Bogotá D.C. · Tel: (601) 555-1234</p><p>Lun–Dom: 10:00 AM – 11:00 PM</p><span class="loc-status open">● Abierto ahora</span></div></div>
+    <div class="location-card"><div class="loc-icon">&#x1F6CD;&#xFE0F;</div><div class="loc-info"><h4>hhunger Unicentro</h4><p>Cra. 15 #124-30, Bogotá D.C. · Tel: (601) 555-5678</p><p>Lun–Dom: 11:00 AM – 10:00 PM</p><span class="loc-status busy">● Alta demanda</span></div></div>
+    <div class="location-card"><div class="loc-icon">&#x2708;&#xFE0F;</div><div class="loc-info"><h4>hhunger Aeropuerto</h4><p>Terminal Puente Aéreo, Local 38, Bogotá</p><p>Todos los días: 5:00 AM – 11:00 PM</p><span class="loc-status open">● Abierto ahora</span></div></div>
+    <div class="location-card"><div class="loc-icon">&#x1F306;</div><div class="loc-info"><h4>hhunger Medellín</h4><p>Cll. 33 #43-21, El Poblado, Medellín</p><p>Lun–Dom: 11:00 AM – 11:00 PM</p><span class="loc-status open">● Abierto ahora</span></div></div>
+    <div class="location-card"><div class="loc-icon">&#x1F3D6;&#xFE0F;</div><div class="loc-info"><h4>hhunger Cartagena</h4><p>Av. El Lago #38-12, Bocagrande, Cartagena</p><p>Lun–Dom: 12:00 PM – 12:00 AM</p><span class="loc-status closed">● Cerrado</span></div></div>
   </div>
 </div>
 
-<!-- ══════════ PAGE: NOSOTROS ══════════ -->
+<!-- NOSOTROS -->
 <div id="about-page" class="page">
-  <div class="section-title">
-    <h2>Quiénes Somos</h2>
-    <p>Nuestra historia y valores</p>
-  </div>
+  <div class="section-title"><h2>Quiénes Somos</h2><p>Nuestra historia y valores</p></div>
   <div class="about-wrapper">
     <div class="about-hero">
       <h2>Desde 2005, Haciendo Historia</h2>
-      <p>BurgerHouse nació en Bogotá con una misión clara: llevar la mejor hamburguesa de Colombia a cada rincón del país. Con más de 20 años de experiencia, hemos servido millones de bocados que se quedan en el corazón de nuestros clientes.</p>
+      <p>hhunger nació en Bogotá con una misión clara: llevar la mejor hamburguesa de Colombia a cada rincón del país. Hemos servido millones de bocados que se quedan en el corazón.</p>
     </div>
     <div class="values-grid">
-      <div class="value-card">
-        <div class="icon">🥩</div>
-        <h4>Calidad</h4>
-        <p>Carne 100% res nacional, fresca todos los días. Sin congelados.</p>
-      </div>
-      <div class="value-card">
-        <div class="icon">🌱</div>
-        <h4>Sostenibilidad</h4>
-        <p>Empaques biodegradables y proveedores locales certificados.</p>
-      </div>
-      <div class="value-card">
-        <div class="icon">❤️</div>
-        <h4>Pasión</h4>
-        <p>Cada burger se prepara con amor y atención al detalle.</p>
-      </div>
-      <div class="value-card">
-        <div class="icon">🤝</div>
-        <h4>Comunidad</h4>
-        <p>Apoyamos a más de 300 familias de ganaderos locales.</p>
-      </div>
+      <div class="value-card"><div class="icon">&#x1F969;</div><h4>Calidad</h4><p>Carne 100% res nacional, fresca todos los días.</p></div>
+      <div class="value-card"><div class="icon">&#x1F331;</div><h4>Sostenibilidad</h4><p>Empaques biodegradables y proveedores locales certificados.</p></div>
+      <div class="value-card"><div class="icon">&#x2764;&#xFE0F;</div><h4>Pasión</h4><p>Cada burger se prepara con amor y atención al detalle.</p></div>
+      <div class="value-card"><div class="icon">&#x1F91D;</div><h4>Comunidad</h4><p>Apoyamos a más de 300 familias de ganaderos locales.</p></div>
     </div>
   </div>
 </div>
 
-<!-- ══════════ FOOTER ══════════ -->
-<footer>
-  © 2025 <span>BurgerHouse</span> · Todos los derechos reservados · Hecho con ❤️ en Colombia
-</footer>
+<div id="toast" class="toast"></div>
 
-<!-- ══════════ JAVASCRIPT ══════════ -->
-<script>
-  // ── DATA ──────────────────────────────────────────────────────────────────
-  const burgers = [
-    {
-      id: 0,
-      name: "Classic BurgerHouse",
-      emoji: "🍔",
-      tag: "Clásica",
-      tagColor: "#F5A800",
-      badge: "⭐ #1",
-      price: "$16.900",
-      shortDesc: "La original. La inigualable.",
-      desc: "Nuestra hamburguesa fundadora. Una presa de carne 100% res de 180g cocinada a la parrilla, lechuga fresca, tomate maduro, cebolla caramelizada, pepinillos artesanales y nuestra salsa secreta BH — todo en un brioche tostado con mantequilla.",
-      ingredients: ["Carne de res 180g", "Lechuga romana", "Tomate cherry", "Cebolla caramelizada", "Pepinillos artesanales", "Salsa BH", "Brioche tostado", "Queso americano"],
-      cal: "620 kcal",
-      prot: "38g",
-      carb: "52g",
-      fat: "28g",
-      category: "clasica"
-    },
-    {
-      id: 1,
-      name: "Double Stack",
-      emoji: "🍔",
-      tag: "Clásica",
-      tagColor: "#F5A800",
-      badge: "Doble",
-      price: "$22.900",
-      shortDesc: "El doble de todo lo que amas.",
-      desc: "Para quienes no se conforman con poco. Dos presas de carne de res de 150g cada una, queso cheddar derretido en cada una, lechuga iceberg, cebolla crujiente frita y mayonesa de chipotle en pan brioche artesanal.",
-      ingredients: ["2x Carne de res 150g", "2x Queso cheddar", "Lechuga iceberg", "Cebolla crujiente", "Mayonesa chipotle", "Pepinillos", "Kétchup artesanal", "Brioche artesanal"],
-      cal: "890 kcal",
-      prot: "61g",
-      carb: "56g",
-      fat: "48g",
-      category: "clasica"
-    },
-    {
-      id: 2,
-      name: "Bacon Inferno",
-      emoji: "🥓",
-      tag: "Especial",
-      tagColor: "#C8102E",
-      badge: "🔥 Hot",
-      price: "$21.900",
-      shortDesc: "Crispy bacon + fuego para los valientes.",
-      desc: "No apta para miedosos. Carne de res 180g, tres tiras de bacon ahumado extra-crujiente, queso pepper jack fundido, jalapeños frescos y escabeche, salsa sriracha casera y mayonesa de habanero. Una explosión de sabor y picante en cada mordisco.",
-      ingredients: ["Carne de res 180g", "Bacon ahumado x3", "Queso pepper jack", "Jalapeños frescos", "Jalapeños escabeche", "Sriracha casera", "Mayo habanero", "Pan negro brioche"],
-      cal: "780 kcal",
-      prot: "45g",
-      carb: "48g",
-      fat: "42g",
-      category: "especial"
-    },
-    {
-      id: 3,
-      name: "Mushroom Swiss",
-      emoji: "🍄",
-      tag: "Especial",
-      tagColor: "#C8102E",
-      badge: "Chef",
-      price: "$20.900",
-      shortDesc: "Sofisticación en cada bocado.",
-      desc: "Una propuesta gourmet. Carne de res 180g al punto, cubierta con una generosa porción de champiñones salteados en mantequilla y tomillo, queso suizo fundido, rúcula fresca y salsa demi-glace artesanal en pan de centeno tostado.",
-      ingredients: ["Carne de res 180g", "Champiñones salteados", "Queso suizo", "Rúcula fresca", "Salsa demi-glace", "Cebolla crispy", "Mostaza Dijon", "Pan de centeno"],
-      cal: "650 kcal",
-      prot: "40g",
-      carb: "50g",
-      fat: "30g",
-      category: "especial"
-    },
-    {
-      id: 4,
-      name: "Green Garden",
-      emoji: "🌱",
-      tag: "Veggie",
-      tagColor: "#2C7A3A",
-      badge: "🌿 Veggie",
-      price: "$18.900",
-      shortDesc: "Plant-based sin sacrificar el sabor.",
-      desc: "Nuestra hamburguesa 100% vegetal. Presa plant-based de 160g a base de proteína de guisante y remolacha, aguacate en láminas, tomate heirloom, microgreens, queso vegano de anacardos y salsa tahini con limón en pan integral artesanal.",
-      ingredients: ["Presa plant-based 160g", "Aguacate laminado", "Tomate heirloom", "Microgreens", "Queso vegano", "Salsa tahini-limón", "Cebolla morada", "Pan integral"],
-      cal: "510 kcal",
-      prot: "24g",
-      carb: "58g",
-      fat: "22g",
-      category: "veggie"
-    },
-    {
-      id: 5,
-      name: "Crispy Chicken",
-      emoji: "🍗",
-      tag: "Pollo",
-      tagColor: "#F5A800",
-      badge: "Nuevo",
-      price: "$17.900",
-      shortDesc: "Pollo crujiente en su máxima expresión.",
-      desc: "Filete de pechuga de pollo marinado 24h en suero de leche y especias, empanizado en panko japonés y frito en aceite de girasol hasta lograr el crujiente perfecto. Acompañado de coleslaw cremoso, encurtidos de pepino y salsa ranch de hierbas.",
-      ingredients: ["Pechuga de pollo 200g", "Panko japonés", "Coleslaw cremoso", "Encurtidos pepino", "Salsa ranch hierbas", "Lechuga butter", "Tomate", "Pan brioche con sésamo"],
-      cal: "590 kcal",
-      prot: "42g",
-      carb: "55g",
-      fat: "24g",
-      category: "pollo"
-    },
-    {
-      id: 6,
-      name: "BBQ Smokehouse",
-      emoji: "🫀",
-      tag: "Especial",
-      tagColor: "#C8102E",
-      badge: "Favorita",
-      price: "$23.900",
-      shortDesc: "Ahumado lento, sabor eterno.",
-      desc: "Carne de res 200g cocinada con humo de nogal, cubierta con salsa BBQ casera reducida 6 horas, anillos de cebolla crispy, queso gouda ahumado, bacon canadiense y pepinillos bread & butter en un brioche negro al carbón.",
-      ingredients: ["Carne de res 200g", "Salsa BBQ casera", "Queso gouda ahumado", "Anillos de cebolla crispy", "Bacon canadiense", "Pepinillos B&B", "Lechuga hoja de roble", "Brioche negro"],
-      cal: "840 kcal",
-      prot: "52g",
-      carb: "60g",
-      fat: "44g",
-      category: "especial"
-    },
-    {
-      id: 7,
-      name: "Spicy Chicken",
-      emoji: "🌶️",
-      tag: "Pollo",
-      tagColor: "#F5A800",
-      badge: "🔥 Picante",
-      price: "$18.900",
-      shortDesc: "Pollo de fuego para los atrevidos.",
-      desc: "Filete de pollo marinado en pasta de ají amarillo y especias coreanas, frito con recubrimiento de panko y sriracha. Servido con mayonesa de kimchi, jalapeños en escabeche, lechuga fresca y salsa gochujang. Un viaje de sabores.",
-      ingredients: ["Pechuga pollo 200g", "Marinada ají amarillo", "Panko + sriracha", "Mayonesa kimchi", "Jalapeños encurtidos", "Salsa gochujang", "Lechuga", "Pan brioche sésamo negro"],
-      cal: "620 kcal",
-      prot: "44g",
-      carb: "54g",
-      fat: "26g",
-      category: "pollo"
-    }
-  ];
+<footer>© 2025 <span>hhunger</span> · Todos los derechos reservados · Hecho con ❤️ en Colombia</footer>
 
-  // ── NAVIGATION ────────────────────────────────────────────────────────────
-  let previousPage = 'menu';
-
-  function goToPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-    document.getElementById(pageId + '-page').classList.add('active');
-    const tab = document.querySelector(`[data-page="${pageId}"]`);
-    if (tab) tab.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  document.querySelectorAll('.nav-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      if (tab.dataset.page === 'menu') renderMenuGrid('all');
-      goToPage(tab.dataset.page);
-    });
-  });
-
-  // ── MENU RENDER ───────────────────────────────────────────────────────────
-  function renderMenuGrid(category) {
-    const grid = document.getElementById('menu-grid');
-    const filtered = category === 'all' ? burgers : burgers.filter(b => b.category === category);
-    grid.innerHTML = filtered.map(b => `
-      <div class="burger-card" onclick="openDetail(${b.id})">
-        <div class="burger-img" style="background:linear-gradient(135deg,${b.tagColor}99,${b.tagColor})">
-          ${b.emoji}<span class="tag">${b.badge}</span>
-        </div>
-        <div class="burger-info">
-          <h3>${b.name}</h3>
-          <p>${b.shortDesc}</p>
-          <div class="burger-footer">
-            <span class="burger-price">${b.price}</span>
-            <button class="add-btn" onclick="event.stopPropagation()">+ Añadir</button>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function filterBurgers(category, btn) {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderMenuGrid(category);
-  }
-
-  // ── BURGER DETAIL ─────────────────────────────────────────────────────────
-  function openDetail(id) {
-    const b = burgers.find(x => x.id === id);
-    if (!b) return;
-
-    previousPage = document.querySelector('.nav-tab.active')?.dataset.page || 'menu';
-
-    document.getElementById('detail-content').innerHTML = `
-      <div class="detail-img" style="background:linear-gradient(135deg,${b.tagColor}99,${b.tagColor})">${b.emoji}</div>
-      <div class="detail-info">
-        <h2>${b.name}</h2>
-        <span class="detail-tag">${b.tag}</span>
-        <p class="desc">${b.desc}</p>
-        <p class="ingredients-title">Ingredientes</p>
-        <div class="ingredients-list">
-          ${b.ingredients.map(i => `<span class="ingredient-chip">${i}</span>`).join('')}
-        </div>
-        <div class="detail-price-row">
-          <span class="detail-price">${b.price}</span>
-          <button class="order-btn">🛒 Añadir al pedido</button>
-        </div>
-        <div class="nutrition-box">
-          <h4>Información Nutricional (aproximada)</h4>
-          <div class="nutrition-grid">
-            <div class="nutrition-item"><span>${b.cal}</span><span>Calorías</span></div>
-            <div class="nutrition-item"><span>${b.prot}</span><span>Proteína</span></div>
-            <div class="nutrition-item"><span>${b.carb}</span><span>Carbohidratos</span></div>
-            <div class="nutrition-item"><span>${b.fat}</span><span>Grasa</span></div>
-          </div>
-        </div>
-      </div>
-    `;
-
-    goToPage('detail');
-    // remove tab highlight for detail
-    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  }
-
-  function goBack() {
-    renderMenuGrid('all');
-    goToPage(previousPage);
-  }
-
-  // ── INIT ──────────────────────────────────────────────────────────────────
-  renderMenuGrid('all');
-</script>
+<script src="app.js"></script>
 </body>
 </html>
